@@ -1,0 +1,89 @@
+{
+  "schema": "edgesense.traceability.v1",
+  "requirements": [
+    {
+      "id": "REQ-SEN-001",
+      "objective": "Acquire temperature, humidity, vibration, and battery measurements.",
+      "tests": ["edgesense.normal sensor acquisition returns all calibrated channels"],
+      "level": "Unit"
+    },
+    {
+      "id": "REQ-SEN-002",
+      "objective": "Detect sensor transport timeout and reject the transaction.",
+      "tests": ["edgesense.sensor timeout invalidates transaction and emits UART evidence"],
+      "level": "Fault"
+    },
+    {
+      "id": "REQ-SEN-003",
+      "objective": "Reject physically invalid sensor values.",
+      "tests": ["edgesense.out of range values are rejected", "edgesense.invalid measurement is neither stored nor published"],
+      "level": "Unit/Integration"
+    },
+    {
+      "id": "REQ-STO-001",
+      "objective": "Persist accepted measurements to SPI flash.",
+      "tests": ["edgesense.device cycle stores, publishes, and services watchdog"],
+      "level": "Integration"
+    },
+    {
+      "id": "REQ-STO-002",
+      "objective": "Diagnose flash write failure without blocking telemetry.",
+      "tests": ["edgesense.SPI failure is diagnosed without suppressing telemetry"],
+      "level": "Fault"
+    },
+    {
+      "id": "REQ-COM-001",
+      "objective": "Publish telemetry conforming to the canonical EdgeSense packet contract.",
+      "tests": ["edgesense.telemetry packet conforms to EdgeSense contract v1", "edgesense.telemetry contract rejects wrong types duplicates and unknown fields"],
+      "level": "Contract"
+    },
+    {
+      "id": "REQ-COM-002",
+      "objective": "Retain local data and diagnose MQTT disconnection.",
+      "tests": ["edgesense.MQTT disconnect is diagnosed after local storage succeeds"],
+      "level": "Integration/Fault"
+    },
+    {
+      "id": "REQ-DIA-001",
+      "objective": "Emit structured UART diagnostics and health state.",
+      "tests": ["edgesense.UART diagnostics use stable machine-readable fields", "edgesense.low battery remains valid but raises a diagnostic"],
+      "level": "Unit/Integration"
+    },
+    {
+      "id": "REQ-OTA-001",
+      "objective": "Validate target, version, and CRC32 before accepting firmware.",
+      "tests": ["edgesense.OTA accepts a newer compatible package with valid CRC32", "edgesense.OTA checksum mismatch is rejected", "edgesense.OTA rejects malformed version and wrong hardware"],
+      "level": "Unit/Security"
+    },
+    {
+      "id": "REQ-OTA-002",
+      "objective": "Prevent firmware rollback and same-version reinstall.",
+      "tests": ["edgesense.OTA version rollback and same-version reinstall are rejected"],
+      "level": "Security"
+    },
+    {
+      "id": "REQ-WDG-001",
+      "objective": "Simulate watchdog service and timeout reset evidence.",
+      "tests": ["edgesense.watchdog timeout produces reset and critical diagnostic", "edgesense.watchdog service prevents a reset", "edgesense.repeated recoverable sensor faults continue servicing watchdog"],
+      "level": "Unit/Fault"
+    },
+    {
+      "id": "REQ-FLT-001",
+      "objective": "Detect every declared fault and produce a stable campaign report.",
+      "tests": ["edgesense.fault campaign detects every declared injected fault", "edgesense.fault injection report has stable machine-readable contract"],
+      "level": "Campaign"
+    },
+    {
+      "id": "REQ-STO-003",
+      "objective": "Persist portable framed records and reject corrupt records.",
+      "tests": ["edgesense.storage record round-trips through simulated flash", "edgesense.storage decoder rejects corrupt CRC", "edgesense.storage decoder rejects bad magic", "edgesense.storage decoder rejects short record"],
+      "level": "Unit/Integration"
+    },
+    {
+      "id": "REQ-REP-001",
+      "objective": "Fail closed when validation evidence is empty, skipped, missing, or malformed.",
+      "tests": ["edgesense.report_tool_tests"],
+      "level": "Tooling"
+    }
+  ]
+}

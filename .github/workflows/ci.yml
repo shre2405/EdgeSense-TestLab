@@ -1,0 +1,22 @@
+name: EdgeSense validation
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  host-validation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure, build, test, and report
+        run: python3 tools/run_validation.py --build-dir build --reports-dir reports
+      - name: Upload validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: edgesense-validation-reports
+          path: reports/
+          if-no-files-found: error
+          retention-days: 14

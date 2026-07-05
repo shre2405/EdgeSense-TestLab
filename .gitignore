@@ -1,0 +1,9 @@
+/build/
+/build_v2/
+/build_v21/
+/build_v22/
+/work/
+/reports/
+/outputs/
+__pycache__/
+*.pyc

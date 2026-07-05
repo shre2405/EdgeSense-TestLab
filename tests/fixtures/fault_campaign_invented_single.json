@@ -1,0 +1,11 @@
+{
+  "schema": "edgesense.fault-campaign.v1",
+  "campaign_id": "edgesense_fault_campaign_v1",
+  "scenarios": [
+    {
+      "id": "invented_fault",
+      "detected": true,
+      "evidence": "forged"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "project": "EdgeSense-TestLab",
+  "report_schema": "edgesense.validation-report.v2.2",
+  "generated_utc": "SANITIZED",
+  "overall_status": "PASS",
+  "report_status_reason": "all required tests and fault scenarios passed",
+  "test_count": 1,
+  "passed_count": 1,
+  "failed_count": 0,
+  "skipped_count": 0,
+  "fault_count": 1,
+  "detected_fault_count": 1,
+  "evidence_diagnostics": [],
+  "traceability": {
+    "requirement_count": 1,
+    "verified_requirement_count": 1
+  },
+  "note": "Non-authoritative format example only"
+}
